@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Special Surprise for my Sıla 💗></title>
+  <style>
+    :root{
+      --mint:#b9f7d3;
+      --mint2:#98f1c4;
+      --cream:#fffdf7;
+      --pink:#ff4f8a;
+      --pink2:#ff6aa0;
+      --shadow: 0 18px 60px rgba(0,0,0,.18);
+      --text:#1e2a2a;
+      --muted:#3d5858;
+      --cardRadius:18px;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      color:var(--text);
+      background: linear-gradient(180deg, var(--mint), var(--mint2));
+      overflow-x:hidden;
+    }
+
+    /* Floating hearts */
+    .hearts{position:fixed; inset:0; pointer-events:none; z-index:0;}
+    .heart{
+      position:absolute;
+      width:14px;height:14px;
+      transform: rotate(45deg);
+      background: linear-gradient(135deg, var(--pink), #ff93bd);
+      border-radius:3px;
+      opacity:.9;
+      animation: floatUp linear infinite;
+      filter: drop-shadow(0 6px 14px rgba(255,79,138,.22));
+    }
+    .heart:before,.heart:after{
+      content:"";
+      position:absolute;
+      width:14px;height:14px;
+      background:inherit;
+      border-radius:50%;
+    }
+    .heart:before{left:-7px; top:0}
+    .heart:after{left:0; top:-7px}
+    @keyframes floatUp{
+      from{transform: translateY(110vh) rotate(45deg); opacity:0}
+      10%{opacity:.95}
+      to{transform: translateY(-20vh) rotate(45deg); opacity:0}
+    }
+
+    .wrap{
+      position:relative;
+      z-index:1;
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 22px 14px 80px;
+    }
+
+    .topbar{
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      gap:10px;
+      margin: 8px 0 18px;
+      color: rgba(0,0,0,.55);
+      font-weight: 700;
+      letter-spacing:.2px;
+    }
+
+    .card{
+      background: var(--cream);
+      border-radius: var(--cardRadius);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(0,0,0,.05);
+      padding: 18px;
+    }
+
+    .center{
+      display:grid;
+      place-items:center;
+      min-height: 66vh;
+    }
+
+    .lockCard{
+      width: min(420px, 100%);
+      text-align:center;
+      padding: 22px 18px;
+    }
+
+    .iconBubble{
+      width:54px;height:54px;
+      margin:0 auto 10px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(255,79,138,.18), rgba(255,79,138,.08));
+      display:grid;
+      place-items:center;
+      font-size: 24px;
+      border: 1px solid rgba(255,79,138,.18);
+    }
+
+    h1,h2{margin:0}
+    .title{
+      font-size: 20px;
+      margin-top: 4px;
+      color:#214040;
+    }
+    .sub{
+      margin: 8px 0 14px;
+      font-size: 13px;
+      color: rgba(33,64,64,.75);
+      line-height:1.45;
+    }
+
+    label{
+      display:block;
+      text-align:left;
+      font-size: 12px;
+      color: rgba(33,64,64,.70);
+      font-weight: 800;
+      margin: 10px 0 6px;
+    }
+
+    input[type="date"]{
+      width:100%;
+      padding: 12px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(0,0,0,.12);
+      font-weight:700;
+      outline:none;
+      background: #fff;
+    }
+
+    .btn{
+      width:100%;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border:0;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--pink), var(--pink2));
+      color:white;
+      font-weight: 900;
+      cursor:pointer;
+      box-shadow: 0 14px 30px rgba(255,79,138,.25);
+      transition: transform .12s ease, opacity .15s ease;
+    }
+    .btn:hover{transform: translateY(-1px)}
+    .btn:active{transform: translateY(0); opacity:.92}
+
+    .tiny{
+      font-size: 11px;
+      color: rgba(33,64,64,.60);
+      margin-top: 10px;
+      font-weight: 700;
+    }
+
+    .error{
+      display:none;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255,79,138,.10);
+      border: 1px solid rgba(255,79,138,.20);
+      color: #7b1038;
+      font-weight: 800;
+      font-size: 12px;
+      text-align:left;
+    }
+
+    /* Main */
+    .content{display:none;}
+    .content.show{display:block; animation: popIn .35s ease;}
+    @keyframes popIn{from{opacity:0; transform: translateY(10px)} to{opacity:1; transform: translateY(0)}}
+
+    .section{
+      margin-top: 14px;
+      padding: 18px;
+    }
+
+    .sectionHeader{
+      display:flex;
+      justify-content:center;
+      gap:8px;
+      align-items:center;
+      font-weight: 900;
+      color:#214040;
+      margin-bottom: 10px;
+    }
+    .sectionHeader .dot{
+      width:10px;height:10px;border-radius:3px;
+      background: rgba(33,64,64,.35);
+    }
+
+    /* Make a wish */
+    .wishRow{
+      display:grid;
+      place-items:center;
+      text-align:center;
+      gap: 8px;
+    }
+    .cake{
+      font-size:64px;
+      line-height:1;
+      filter: drop-shadow(0 12px 22px rgba(0,0,0,.12));
+    }
+    .wishTitle{
+      font-size: 22px;
+      color:#214040;
+      font-weight: 950;
+    }
+    .wishSub{
+      color: rgba(33,64,64,.70);
+      font-weight: 700;
+      font-size: 13px;
+      margin: 0;
+    }
+    .wishBtn{
+      width: min(260px, 100%);
+      margin: 8px auto 0;
+    }
+
+    /* Love story */
+    .storyList{
+      display:grid;
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .storyItem{
+      display:grid;
+      grid-template-columns: 54px 1fr;
+      gap: 12px;
+      align-items:center;
+      padding: 12px;
+      border-radius: 16px;
+      background: rgba(0,0,0,.03);
+      border: 1px solid rgba(0,0,0,.06);
+    }
+    .storyIcon{
+      width:44px;height:44px;border-radius: 14px;
+      display:grid; place-items:center;
+      background: rgba(255,79,138,.10);
+      border: 1px solid rgba(255,79,138,.18);
+      font-size: 20px;
+    }
+    .storyItem h3{
+      margin:0;
+      font-size: 14px;
+      color:#214040;
+    }
+    .storyItem p{
+      margin:4px 0 0;
+      font-size: 12px;
+      color: rgba(33,64,64,.72);
+      line-height:1.5;
+      font-weight: 650;
+    }
+
+    /* Photo grid */
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+    @media (max-width: 820px){ .grid{grid-template-columns: repeat(2,1fr);} }
+    @media (max-width: 520px){ .grid{grid-template-columns: 1fr;} }
+
+    .photo{
+      width:100%;
+      height: 170px;
+      object-fit:cover;
+      border-radius: 16px;
+      border: 1px solid rgba(0,0,0,.08);
+      box-shadow: 0 10px 30px rgba(0,0,0,.10);
+    }
+
+    .midBtn{
+      width: min(360px, 100%);
+      margin: 14px auto 0;
+      display:block;
+    }
+
+    /* Final card */
+    .final{
+      text-align:center;
+      padding: 18px;
+    }
+    .final h2{
+      font-size: 18px;
+      color:#214040;
+    }
+    .final p{
+      margin: 8px 0 0;
+      color: rgba(33,64,64,.72);
+      font-weight: 750;
+      font-size: 13px;
+      line-height:1.55;
+    }
+
+    /* (love letter) */
+    .modal{
+      position:fixed; inset:0;
+      display:none;
+      background: rgba(0,0,0,.40);
+      backdrop-filter: blur(6px);
+      z-index:10;
+      padding: 16px;
+    }
+    .modal.open{display:grid; place-items:center;}
+    .modalPanel{
+      width: min(720px, 100%);
+      background: var(--cream);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(0,0,0,.06);
+      padding: 18px;
+    }
+    .modalTop{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      margin-bottom: 10px;
+    }
+    .modalTop b{
+      color:#214040;
+      font-size: 14px;
+    }
+    .close{
+      border:0;
+      background: rgba(0,0,0,.06);
+      border-radius: 12px;
+      padding: 8px 10px;
+      cursor:pointer;
+      font-weight: 900;
+      color:#214040;
+    }
+    .letter{
+      white-space: pre-wrap;
+      line-height:1.7;
+      font-weight: 750;
+      color: rgba(33,64,64,.78);
+      font-size: 13px;
+      background: rgba(0,0,0,.03);
+      border: 1px solid rgba(0,0,0,.06);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    /* Confetti */
+    .confetti{
+      position:fixed;
+      top:-12px;
+      width:10px;
+      height:14px;
+      border-radius:3px;
+      z-index:9;
+      pointer-events:none;
+    }
+
+    .catConfetti{
+  position:fixed;
+  top:-24px;
+  z-index:9;
+  pointer-events:none;
+  font-size: 20px;
+  filter: drop-shadow(0 6px 10px rgba(0,0,0,.18));
+}
+  </style>
+</head>
+
+<body>
+  <div class="hearts" id="hearts" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <div class="topbar">🎂 Happy Birthday Sıla! 🎂 • From your Avi</div>
+
+    <!-- LOCK SCREEN -->
+    <div class="center" id="lockScreen">
+      <div class="card lockCard">
+        <div class="iconBubble">🔒</div>
+        <h1 class="title">Special Surprise 🎁</h1>
+        <p class="sub">Enter your birthdate to unlock your gift!</p>
+
+        <label>Your Birthdate</label>
+        <input id="bday" type="date" />
+
+        <button class="btn" id="unlockBtn">Unlock My Gift</button>
+
+        <div class="error" id="errorBox">
+          That date isn’t right, askim Try again.
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTENT (UNLOCKED) -->
+    <div class="content" id="content">
+      <div class="card section">
+        <div class="wishRow">
+          <div class="cake" id="cakeIcon">🎂</div>
+          <div class="wishTitle">Make a Wish! ✨</div>
+          <p class="wishSub">Blow out the candle my love</p>
+          <button class="btn wishBtn" id="wishBtn">🕯️ Blow the Candle</button>
+          <div class="tiny" id="wishNote"></div>
+        </div>
+      </div>
+
+      <div class="card section">
+        <div class="sectionHeader"><span class="dot"></span> Our Love Story</div>
+
+        <div class="storyList">
+          <div class="storyItem">
+            <div class="storyIcon">❤️</div>
+            <div>
+              <h3>From the First Day</h3>
+              <p>When I first laid eyes on you, I knew I was the luckiest man alive.</p>
+            </div>
+          </div>
+
+          <div class="storyItem">
+            <div class="storyIcon">🫂</div>
+            <div>
+              <h3>Everything Made Sense</h3>
+              <p>Being in your embrace made me feel like everything finally makes sense, my home.</p>
+            </div>
+          </div>
+
+          <div class="storyItem">
+            <div class="storyIcon">💋</div>
+            <div>
+              <h3>Forever Memory</h3>
+              <p>Our first kiss… a memory forever. I’ll always choose you, bebegim.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card section">
+        <div class="sectionHeader"><span class="dot"></span> Our Memories</div>
+
+        <!-- Photo grid -->
+        <div class="grid">
+          <img class="photo" src="askim.jpeg" alt="Memory 1">
+          <img class="photo" src="balim.jpeg" alt="Memory 2">
+          <img class="photo" src="hayatim.jpeg" alt="Memory 3">
+          <img class="photo" src="sevgilim.jpg" alt="Memory 4">
+          <img class="photo" src="canim.jpg" alt="Memory 5">
+          <img class="photo" src="tatlim.jpg" alt="Memory 6">
+        </div>
+
+        <button class="btn midBtn" id="openHeartBtn">💗 Open My Heart</button>
+      </div>
+
+      <div class="card section final">
+        <div style="font-size:26px;margin-bottom:6px;">❤️</div>
+        <h2>I Love You Forever!</h2>
+        <p>
+          May your day be as beautiful and wonderful as you are.
+          Thank you for being the love of my life I am ever so grateful, Sıla Happy 21st birthday, sevgilim.
+          <br><br>
+          From your Avi 💗
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Love Letter Modal -->
+  <div class="modal" id="modal">
+    <div class="modalPanel">
+      <div class="modalTop">
+        <b>💌 A love letter for Sıla</b>
+        <button class="close" id="closeModal">Close</button>
+      </div>
+
+      <div class="letter" id="letterText">
+Sıla, my gorgeous soul... ❤️
+
+I don’t even know where to start, because every time I try to put what I feel into words, it still never feels big enough. But I want you to know this: you are the best things that has ever happened to my life.
+
+I think about you more than you realise — in the quiet moments, in the middle of my day, when something reminds me of your smile, your voice, your warmth. And even though we’re far apart, you’ve never felt distant in my heart. You’ve been my comfort, my peace, my happiness… my home.
+
+I miss you every single day. I miss holding you, seeing you in front of me, hearing you laugh in real life, not through a phone. Some days the distance hurts, and I wish I could just reach out through the phone and pull you into my arms. But really, even the missing you reminds me how real this love is. You’re worth every mile, every wait, every hard day.
+
+Sıla, I’m so proud of you — not just because you’re smart and hardworking, but because of the person you are. You’re loving, caring, gentle, and strong in a way that inspires me. You make me feel safe. You make me feel loved. And you do it so naturally, like it’s just who you are.
+
+I still remember the first time I saw you. I remember thinking I couldn’t believe I was blessed enough to have you in my life. And the way it felt being in your embrace… like everything finally made sense. Like the world was loud until you held me, and then it became quiet.
+
+And I’ll never forget our first kiss. It’s one of those memories that stays soft and perfect in my mind, no matter how much time passes — because it’s not just a moment, it’s us.
+
+Happy 21st birthday, my love. I wish I could be there right now, holding your hand, looking into your beautiful face, celebrating you properly. But until that day comes, I want you to feel this clearly: you are precious to me. You are important to me. You are loved so deeply.
+
+I can’t wait for the time together in the future — the ones with real hugs, real cake, and no screens between us. We just have to be patient a little longer. And I promise you, I’ll keep choosing you through everything, because you are my girl. My heart.
+
+I’m sending you all my love, the tightest hug, and endless kisses… Forever yours, from your dearest Moon Lord 🌙 to my beloved Tomato Knight 🍅
+      </div>
+
+      <div style="margin-top:10px;color:rgba(33,64,64,.65);font-weight:800;font-size:12px;">
+        Hidden secret: tap the cake icon 5 times hehe
+      </div>
+    </div>
+  </div>
+
+<script>
+  // Floating hearts
+  (function makeHearts(){
+    const wrap = document.getElementById('hearts');
+    const count = 22;
+    for(let i=0;i<count;i++){
+      const h = document.createElement('div');
+      h.className = 'heart';
+      const size = 10 + Math.random()*18;
+      h.style.width = size+'px';
+      h.style.height = size+'px';
+      h.style.left = (Math.random()*100)+'vw';
+      h.style.animationDuration = (7 + Math.random()*8)+'s';
+      h.style.animationDelay = (Math.random()*-10)+'s';
+      wrap.appendChild(h);
+    }
+  })();
+
+  // Unlock logic (18 Jan 2005)
+  const correct = "2005-01-18";
+  const unlockBtn = document.getElementById('unlockBtn');
+  const bday = document.getElementById('bday');
+  const errorBox = document.getElementById('errorBox');
+
+  const lockScreen = document.getElementById('lockScreen');
+  const content = document.getElementById('content');
+
+  unlockBtn.addEventListener('click', () => {
+    if(bday.value === correct){
+      errorBox.style.display = "none";
+      lockScreen.style.display = "none";
+      content.classList.add("show");
+      burstConfetti(140);
+    }else{
+      errorBox.style.display = "block";
+      shake(unlockBtn);
+    }
+  });
+
+  function shake(el){
+    el.animate([
+      {transform:'translateX(0)'},
+      {transform:'translateX(-6px)'},
+      {transform:'translateX(6px)'},
+      {transform:'translateX(-4px)'},
+      {transform:'translateX(4px)'},
+      {transform:'translateX(0)'}
+    ], {duration:300, easing:'ease-out'});
+  }
+
+  function burstConfetti(n=120){
+  for(let i=0;i<n;i++){
+    const isCat = Math.random() < 1; 
+
+    let el;
+    if(isCat){
+      el = document.createElement('div');
+      el.className = 'catConfetti';
+      const cats = ["🐱","🐾","😺","😻","🐈","🐈‍⬛"];
+      el.textContent = cats[Math.floor(Math.random()*cats.length)];
+      el.style.left = (Math.random()*100)+'vw';
+      document.body.appendChild(el);
+    }else{
+      el = document.createElement('div');
+      el.className = 'confetti';
+      el.style.left = (Math.random()*100)+'vw';
+      el.style.background = `hsl(${Math.random()*360} 90% 70%)`;
+      el.style.opacity = '0.95';
+      document.body.appendChild(el);
+    }
+
+    const fall = 1200 + Math.random()*1400;
+    const drift = (Math.random()*2-1) * 140;
+    const rot = Math.random()*540;
+
+    el.animate([
+      { transform:`translate(0,0) rotate(0deg)`, top: isCat ? '-24px' : '-12px', opacity:0.0 },
+      { opacity:0.95, offset:0.08 },
+      { transform:`translate(${drift}px, 110vh) rotate(${rot}deg)`, opacity:0.0 }
+    ], { duration: fall, easing:'cubic-bezier(.2,.6,.2,1)' });
+
+    setTimeout(()=>el.remove(), fall+50);
+  }
+}
+
+
+  // wish button
+  const wishBtn = document.getElementById('wishBtn');
+  const wishNote = document.getElementById('wishNote');
+  wishBtn.addEventListener('click', () => {
+    burstConfetti(180);
+    wishNote.textContent = "Wish granted ✨ Happy 21st, güzelim 💗";
+  });
+
+  // Modal
+  const modal = document.getElementById('modal');
+  document.getElementById('openHeartBtn').addEventListener('click', () => {
+    modal.classList.add('open');
+    burstConfetti(90);
+  });
+  document.getElementById('closeModal').addEventListener('click', () => modal.classList.remove('open'));
+  modal.addEventListener('click', (e) => { if(e.target === modal) modal.classList.remove('open'); });
+
+  // Hidden secret: tap cake 5 times
+  let taps = 0;
+  const cakeIcon = document.getElementById('cakeIcon');
+  cakeIcon.style.cursor = "pointer";
+  cakeIcon.title = "tap tap 👀";
+
+  cakeIcon.addEventListener('click', () => {
+    taps++;
+    if(taps >= 5){
+      taps = 0;
+      // Secret surprise: change message + massive confetti
+      burstConfetti(260);
+      alert("Secret unlocked 💗\nI love you more than distance can measure, Sıla.");
+    }
+  });
+</script>
+</body>
+</html>
